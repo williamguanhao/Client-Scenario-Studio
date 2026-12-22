@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Scenario Studio — SIMULATED</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #16213a; --muted: #5b6579; --line: #dfe4ee;
+    --navy: #12306b; --navy-2: #1d4aa8; --red: #b42318; --red-bg: #fdecea; --green: #137333; --green-bg: #e6f4ea;
+    --amber: #8a5a00; --amber-bg: #fff4d6; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #app { max-width: 1560px; margin: 0 auto; padding: 14px 16px 32px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  header h1 { font-size: 20px; margin: 0; color: var(--navy); }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .banner { background: repeating-linear-gradient(135deg, #7a1f14, #7a1f14 12px, #8f2a1c 12px, #8f2a1c 24px); color: #fff; font-weight: 700; letter-spacing: .06em; text-align: center; padding: 7px 10px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; }
+  .chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; color: var(--muted); }
+  .chip.ok { background: var(--green-bg); color: var(--green); border-color: #b7dfc2; }
+  .chip.bad { background: var(--red-bg); color: var(--red); border-color: #f3b9b3; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--muted); }
+  .seg button.on { background: var(--navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 410px; gap: 12px; align-items: start; }
+  @media (max-width: 1250px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--navy); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card h2 .step { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; text-align: center; background: var(--navy); color: #fff; border-radius: 50%; font-size: 11px; margin-right: 6px; }
+  label.f { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+  select, input[type=number], input[type=text] { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; font: inherit; background: #fff; color: var(--ink); }
+  input[type=number] { font-family: var(--mono); }
+  .radio { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; background: #fff; }
+  .radio.on { border-color: var(--navy-2); box-shadow: 0 0 0 2px rgba(29, 74, 168, .15); }
+  .radio input { margin-top: 3px; }
+  .radio .n { font-weight: 600; }
+  .radio .d { color: var(--muted); font-size: 12px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; cursor: pointer; font-size: 13px; }
+  .check input { margin-top: 3px; }
+  .check .d { color: var(--muted); font-size: 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 12px; }
+  button:hover { border-color: #b9c3d6; }
+  button.primary { background: var(--navy); border-color: var(--navy); color: #fff; width: 100%; font-weight: 600; padding: 10px; font-size: 15px; }
+  button.primary:hover { background: #0d2452; }
+  button.go { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+  button.desk { background: #5b3fa8; border-color: #5b3fa8; color: #fff; font-weight: 600; }
+  button.ghost { background: transparent; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row > button { flex: 1 1 auto; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+  .kpi .l { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .v { font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi .v.neg { color: var(--red); } .kpi .v.pos { color: var(--green); }
+  .kpi .s { color: var(--muted); font-size: 12px; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; }
+  th, td { padding: 6px 7px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--line); }
+  td.neg { color: var(--red); } td.pos { color: var(--green); }
+  details summary { cursor: pointer; color: var(--navy); font-weight: 600; font-size: 13px; }
+  .facts { columns: 2; column-gap: 18px; margin-top: 8px; }
+  .facts div { break-inside: avoid; display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted var(--line); font-size: 12px; }
+  .facts .k { color: var(--muted); } .facts .v { font-family: var(--mono); color: var(--ink); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tabs button { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+  .tabs button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  textarea { width: 100%; min-height: 170px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 var(--mono); resize: vertical; background: #fff; color: var(--ink); }
+  .verdict { border-radius: 8px; padding: 9px 11px; margin: 8px 0; font-size: 13px; border: 1px solid; }
+  .verdict.pass { background: var(--green-bg); border-color: #b7dfc2; color: var(--green); }
+  .verdict.fail { background: var(--red-bg); border-color: #f3b9b3; color: var(--red); }
+  .verdict ul { margin: 4px 0 0 18px; padding: 0; }
+  .block { background: var(--red-bg); border: 1px solid #f3b9b3; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; color: var(--red); }
+  .block .code { font-family: var(--mono); font-weight: 700; font-size: 15px; }
+  .block .msg { margin: 6px 0; color: var(--ink); }
+  .pipe { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+  .pipe .st { flex: 1; text-align: center; font-size: 11px; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); background: #fff; }
+  .pipe .st.done { background: var(--green-bg); color: var(--green); border-color: #b7dfc2; }
+  .pipe .st.active { background: var(--amber-bg); color: var(--amber); border-color: #f0d58a; font-weight: 700; }
+  .pipe .ar { color: var(--muted); }
+  .audit { font-family: var(--mono); font-size: 11px; max-height: 150px; overflow: auto; background: #f7f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+  .empty { color: var(--muted); font-style: italic; }
+  .overlay { position: fixed; inset: 0; background: rgba(16, 24, 40, .45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+  .modal { background: #fff; border-radius: 12px; width: min(760px, 100%); max-height: 90vh; display: flex; flex-direction: column; padding: 16px; }
+  .modal h3 { margin: 0 0 10px; color: var(--navy); }
+  .modal textarea { min-height: 340px; }
+  .toast { position: fixed; right: 18px; bottom: 18px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; max-width: 420px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .toast.bad { background: var(--red); } .toast.good { background: var(--green); }
+  .lock { color: var(--amber); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+"use strict";
+// ---- data.js ----
+// data.js — SYNTHETIC data only.
+// No real clients, securities, prices, bank names or internal systems.
+// Issuer names are fictional; "US Treasury" is an asset-class label with invented terms.
+// Nothing here is market data. Everything built from it is shown under a SIMULATED watermark.
+
+const DEMO_VALUATION_DATE = '2026-12-18';
+
+const SYNTHETIC_MARKET_DATA = {
+  curve: {
+    asOf: '2026-12-18',
+    source: 'SYNTHETIC zero curve, semi-annual compounded, percent',
+    points: [
+      { t: 0.25, rate: 3.8 },
+      { t: 0.5, rate: 3.7 },
+      { t: 1, rate: 3.6 },
+      { t: 2, rate: 3.65 },
+      { t: 3, rate: 3.75 },
+      { t: 5, rate: 3.95 },
+      { t: 7, rate: 4.1 },
+      { t: 10, rate: 4.25 },
+      { t: 20, rate: 4.55 },
+      { t: 30, rate: 4.65 },
+    ],
+  },
+  spreads: {
+    asOf: '2026-12-18',
+    source: 'SYNTHETIC Z-spreads by rating bucket, bp',
+    byRating: { AAA: 35, AA: 55, A: 85, BBB: 125, BB: 300 },
+  },
+};
+
+const SYNTHETIC_CLIENTS = [
+  {
+    id: 'northwind',
+    name: 'Northwind Mutual Insurance',
+    type: 'Insurer (synthetic)',
+    brief: 'Long-duration liability profile; holds government and investment-grade credit.',
+    portfolio: [
+      { id: 'NW-01', issuer: 'US Treasury', sector: 'Sovereign', rating: 'GOV', coupon: 4.25, maturity: '2036-08-15', notional: 40000000 },
+      { id: 'NW-02', issuer: 'Aldergate Industries', sector: 'Industrials', rating: 'A', coupon: 4.6, maturity: '2033-05-15', notional: 25000000 },
+      { id: 'NW-03', issuer: 'Brightwater Utilities', sector: 'Utilities', rating: 'BBB', coupon: 5.1, maturity: '2031-11-15', notional: 20000000 },
+      { id: 'NW-04', issuer: 'Cedarmont Financial', sector: 'Financials', rating: 'A', coupon: 5.35, maturity: '2029-02-15', notional: 15000000 },
+      { id: 'NW-05', issuer: 'Dunescape REIT', sector: 'Real Estate', rating: 'BBB', coupon: 5.8, maturity: '2032-08-15', notional: 10000000 },
+      { id: 'NW-06', issuer: 'US Treasury', sector: 'Sovereign', rating: 'GOV', coupon: 4.0, maturity: '2029-02-15', notional: 20000000 },
+    ],
+  },
+  {
+    id: 'harborview',
+    name: 'Harborview Pension Fund',
+    type: 'Pension fund (synthetic)',
+    brief: 'Mixed government, investment-grade and high-yield credit.',
+    portfolio: [
+      { id: 'HV-01', issuer: 'US Treasury', sector: 'Sovereign', rating: 'GOV', coupon: 4.1, maturity: '2031-02-15', notional: 30000000 },
+      { id: 'HV-02', issuer: 'Aldergate Industries', sector: 'Industrials', rating: 'A', coupon: 4.9, maturity: '2035-05-15', notional: 20000000 },
+      { id: 'HV-03', issuer: 'Eastfield Retail', sector: 'Consumer', rating: 'BB', coupon: 6.4, maturity: '2030-08-15', notional: 12000000 },
+      { id: 'HV-04', issuer: 'Brightwater Utilities', sector: 'Utilities', rating: 'BBB', coupon: 5.25, maturity: '2028-11-15', notional: 18000000 },
+      { id: 'HV-05', issuer: 'Northgate Media', sector: 'Media', rating: 'BB', coupon: 6.75, maturity: '2029-05-15', notional: 10000000 },
+    ],
+  },
+  {
+    id: 'silverline',
+    name: 'Silverline Asset Management',
+    type: 'Asset manager (synthetic)',
+    brief: 'Shorter duration, credit-focused.',
+    portfolio: [
+      { id: 'SL-01', issuer: 'US Treasury', sector: 'Sovereign', rating: 'GOV', coupon: 4.3, maturity: '2028-02-15', notional: 25000000 },
+      { id: 'SL-02', issuer: 'Cedarmont Financial', sector: 'Financials', rating: 'A', coupon: 4.8, maturity: '2030-08-15', notional: 15000000 },
+      { id: 'SL-03', issuer: 'Brightwater Utilities', sector: 'Utilities', rating: 'BBB', coupon: 5.05, maturity: '2027-11-15', notional: 20000000 },
+      { id: 'SL-04', issuer: 'Harborlane Transport', sector: 'Industrials', rating: 'AA', coupon: 4.55, maturity: '2032-02-15', notional: 10000000 },
+    ],
+  },
+];
+
+// Governed scenario catalog. Shocks are still re-validated by the engine against limits.
+const SYNTHETIC_SCENARIOS = [
+  { id: 'rates_up_50', name: 'Rates +50bp parallel', description: 'Hawkish repricing: yields rise across the curve.', rates: { type: 'parallel', bp: 50 }, credit: { bp: 0 } },
+  { id: 'rates_down_50', name: 'Rates -50bp parallel', description: 'Growth scare: yields fall across the curve.', rates: { type: 'parallel', bp: -50 }, credit: { bp: 0 } },
+  { id: 'bear_steepener', name: 'Bear steepener (+25bp at 2y to +75bp at 30y)', description: 'Term premium repricing; long end sells off more.', rates: { type: 'tenor', points: [{ t: 2, bp: 25 }, { t: 30, bp: 75 }] }, credit: { bp: 0 } },
+  { id: 'bull_flattener', name: 'Bull flattener (-50bp at 2y to -10bp at 30y)', description: 'Cut cycle priced at the front end.', rates: { type: 'tenor', points: [{ t: 2, bp: -50 }, { t: 30, bp: -10 }] }, credit: { bp: 0 } },
+  { id: 'credit_wide_100', name: 'Credit spreads +100bp', description: 'Spread widening across corporate buckets.', rates: { type: 'parallel', bp: 0 }, credit: { bp: 100 } },
+  { id: 'risk_off', name: 'Rates +50bp and credit +100bp', description: 'Inflation shock with wider spreads.', rates: { type: 'parallel', bp: 50 }, credit: { bp: 100 } },
+];
+
+const DEMO_USERS = {
+  rm: { id: 'demo.rm', name: 'Demo RM', role: 'rm', entitlements: ['northwind', 'harborview'] },
+  desk: { id: 'demo.desk', name: 'Demo desk approver', role: 'desk', entitlements: ['northwind', 'harborview', 'silverline'] },
+};
+
+;
+// ---- engine.js ----
+// engine.js — deterministic scenario engine. STAND-IN for a production Quant/risk scenario service.
+// Pure functions: no I/O, no clock, no randomness. Every failure is an explicit BlockedError;
+// nothing is silently skipped, defaulted to zero, or extrapolated past its limits.
+//
+// What it deliberately is NOT: a pricing library. See docs/engine-methodology.md for the simplifications
+// and docs/scenario-service-contract.md for the seam a production service would plug into.
+
+const ENGINE_VERSION = '0.1.0';
+
+// Governed limits. A scenario outside these is blocked, not clamped.
+const DEFAULT_GOVERNANCE = {
+  maxAbsRateShiftBp: 200, // per tenor node
+  minCreditShiftBp: -100,
+  maxCreditShiftBp: 300,
+  maxMarketDataAgeDays: 1, // market data must be same-day or previous day
+};
+
+class BlockedError extends Error {
+  constructor(code, message, details = null) {
+    super(message);
+    this.name = 'BlockedError';
+    this.code = code;
+    this.details = details;
+  }
+}
+
+const DAY_MS = 86400000;
+const EPS = 1e-9;
+
+// ---------- generic helpers ----------
+
+function daysBetween(fromDate, toDate) {
+  const a = Date.parse(fromDate + 'T00:00:00Z');
+  const b = Date.parse(toDate + 'T00:00:00Z');
+  if (Number.isNaN(a) || Number.isNaN(b)) throw new BlockedError('INVALID_INPUT', `Unparseable date: "${fromDate}" / "${toDate}"`);
+  return Math.round((b - a) / DAY_MS);
+}
+
+// FNV-1a, two seeds, 16 hex chars. Deterministic in Node and browsers. Non-cryptographic: fine for a
+// demo tamper-evident fingerprint; production would use SHA-256 in an immutable store.
+function hashString(str) {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193 ^ 0x9e3779b9;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ c, 0x01000193) >>> 0;
+  }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+
+function stableStringify(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+  return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+}
+
+// Defense in depth: no non-finite number may leave the engine, whatever upstream checks were skipped.
+function guardFinite(obj, path = '$') {
+  if (typeof obj === 'number') {
+    if (!Number.isFinite(obj)) throw new BlockedError('ENGINE_NUMERIC_ERROR', `Non-finite number at ${path}`, { path });
+    return;
+  }
+  if (obj && typeof obj === 'object') {
+    for (const k of Object.keys(obj)) guardFinite(obj[k], path + '.' + k);
+  }
+}
+
+function validateNodes(nodes, key, code, field) {
+  if (!Array.isArray(nodes) || nodes.length === 0) throw new BlockedError(code, 'Curve has no nodes', { field });
+  const pts = nodes.map(n => {
+    if (!n || !(n.t > 0) || !Number.isFinite(n[key])) throw new BlockedError(code, 'Bad curve node', { field });
+    return { t: n.t, v: n[key] };
+  }).sort((a, b) => a.t - b.t);
+  for (let i = 1; i < pts.length; i++) {
+    if (!(pts[i].t > pts[i - 1].t)) throw new BlockedError(code, 'Curve tenors must be strictly increasing', { field });
+  }
+  return pts;
+}
+
+// Piecewise-linear on tenor (years); flat extrapolation at both ends.
+function interpolateZero(points) {
+  const pts = validateNodes(points, 'rate', 'MARKET_DATA_MISSING', 'curve.points');
+  return function zeroAt(t) {
+    if (t <= pts[0].t) return pts[0].v / 100;
+    for (let i = 1; i < pts.length; i++) {
+      if (t <= pts[i].t) {
+        const a = pts[i - 1];
+        const b = pts[i];
+        const w = (t - a.t) / (b.t - a.t);
+        return (a.v + w * (b.v - a.v)) / 100;
+      }
+    }
+    return pts[pts.length - 1].v / 100;
+  };
+}
+
+// ---------- scenario resolution ----------
+
+function fmtSignedBp(bp) {
+  return (bp > 0 ? '+' : '') + bp + 'bp';
+}
+
+function resolveScenario(id, custom, catalog) {
+  if (id === 'custom') {
+    if (!custom || !Number.isFinite(custom.rateBp) || !Number.isFinite(custom.creditBp)) {
+      throw new BlockedError('INVALID_INPUT', 'Custom scenario needs finite rateBp and creditBp');
+    }
+    return {
+      id: 'custom',
+      name: `Custom: rates ${fmtSignedBp(custom.rateBp)}, credit ${fmtSignedBp(custom.creditBp)}`,
+      description: 'User-defined shock, allowed only inside governed limits.',
+      source: 'custom',
+      rates: { type: 'parallel', bp: custom.rateBp },
+      credit: { bp: custom.creditBp },
+    };
+  }
+  const found = (catalog || []).find(s => s.id === id);
+  if (!found) throw new BlockedError('UNKNOWN_SCENARIO', `Scenario "${id}" is not in the governed catalog`, { scenarioId: id });
+  return { ...found, source: 'catalog' };
+}
+
+function rateShiftBpAt(rates) {
+  if (!rates || typeof rates.type !== 'string') throw new BlockedError('INVALID_INPUT', 'Scenario rates need a type');
+  if (rates.type === 'parallel') {
+    if (!Number.isFinite(rates.bp)) throw new BlockedError('INVALID_INPUT', 'Parallel shift needs a finite bp');
+    return () => rates.bp;
+  }
+  if (rates.type === 'tenor') {
+    const pts = validateNodes(rates.points, 'bp', 'INVALID_INPUT', 'rates.points');
+    return t => {
+      if (t <= pts[0].t) return pts[0].v;
+      for (let i = 1; i < pts.length; i++) {
+        if (t <= pts[i].t) {
+          const a = pts[i - 1];
+          const b = pts[i];
+          return a.v + ((t - a.t) / (b.t - a.t)) * (b.v - a.v);
+        }
+      }
+      return pts[pts.length - 1].v;
+    };
+  }
+  throw new BlockedError('INVALID_INPUT', `Unknown rates shift type "${rates.type}"`);
+}
+
+function rateNodesBp(rates) {
+  if (!rates || typeof rates.type !== 'string') return [NaN];
+  if (rates.type === 'parallel') return [rates.bp];
+  if (rates.type === 'tenor') return (rates.points || []).map(p => p && p.bp);
+  return [NaN];
+}
+
+// ---------- pricing ----------
+
+// Discount a cash flow at time t (years): zero rate + Z-spread, semi-annual compounding.
+function dfFrom(zeroDecimal, spreadDecimal, t) {
+  return Math.pow(1 + (zeroDecimal + spreadDecimal) / 2, -2 * t);
+}
+
+// bond: { coupon (percent p.a.), maturity (YYYY-MM-DD) }. Semi-annual coupons on equal 0.5y steps back from
+// maturity; accrued = linear fraction of the period elapsed; clean = dirty - accrued. Returns per 100 notional.
+function priceBond(bond, asOf, zeroAt, spreadBp) {
+  const T = daysBetween(asOf, bond.maturity) / 365;
+  const c = bond.coupon / 2; // semi-annual coupon per 100 notional
+  const spread = spreadBp / 10000;
+  let dirty = 100 * dfFrom(zeroAt(T), spread, T);
+  let firstCouponT = null;
+  for (let k = 0; ; k++) {
+    const t = T - 0.5 * k;
+    if (t <= EPS) break;
+    dirty += c * dfFrom(zeroAt(t), spread, t);
+    firstCouponT = t;
+  }
+  const accrued = firstCouponT === null ? 0 : ((0.5 - firstCouponT) / 0.5) * c;
+  return { dirty, accrued, clean: dirty - accrued, T };
+}
+
+// Central-difference sensitivities by bump-and-reprice. The engine owns no closed-form duration.
+function computeExposures(pos, asOf, zeroAt, spreadBp) {
+  const bump = 0.0001;
+  const up = priceBond(pos, asOf, t => zeroAt(t) + bump, spreadBp).clean;
+  const down = priceBond(pos, asOf, t => zeroAt(t) - bump, spreadBp).clean;
+  const dv01Per100 = (down - up) / 2;
+  let cs01Per100 = 0;
+  if (pos.rating !== 'GOV') {
+    const sUp = priceBond(pos, asOf, zeroAt, spreadBp + 1).clean;
+    const sDown = priceBond(pos, asOf, zeroAt, spreadBp - 1).clean;
+    cs01Per100 = (sDown - sUp) / 2;
+  }
+  const scale = pos.notional / 100;
+  return { dv01: dv01Per100 * scale, cs01: cs01Per100 * scale };
+}
+
+// ---------- guards ----------
+
+function checkFresh(label, dataAsOf, asOf, gov) {
+  const age = daysBetween(dataAsOf, asOf);
+  if (age < 0) throw new BlockedError('MARKET_DATA_FROM_FUTURE', `${label} is dated after the valuation date (look-ahead)`, { field: label, dataAsOf, asOf });
+  if (age > gov.maxMarketDataAgeDays) throw new BlockedError('MARKET_DATA_STALE', `${label} is ${age} days old (max ${gov.maxMarketDataAgeDays})`, { field: label, dataAsOf, asOf, ageDays: age });
+}
+
+function requireSpread(byRating, rating) {
+  const v = byRating[rating];
+  if (!Number.isFinite(v)) throw new BlockedError('MARKET_DATA_MISSING', `No spread for rating ${rating}`, { field: `spreads.byRating.${rating}` });
+  return v;
+}
+
+function validatePosition(pos, asOf) {
+  if (!pos || typeof pos.id !== 'string' || typeof pos.rating !== 'string') throw new BlockedError('INVALID_POSITION', 'Position needs a string id and rating', { position: pos && pos.id });
+  if (!Number.isFinite(pos.coupon) || pos.coupon < 0) throw new BlockedError('INVALID_POSITION', `Position ${pos.id} has an invalid coupon`, { position: pos.id });
+  if (!(Number.isFinite(pos.notional) && pos.notional > 0)) throw new BlockedError('INVALID_POSITION', `Position ${pos.id} has an invalid notional`, { position: pos.id });
+  const T = daysBetween(asOf, pos.maturity) / 365;
+  if (!(T > 0)) throw new BlockedError('INVALID_POSITION', `Position ${pos.id} matured on or before the valuation date`, { position: pos.id });
+  return { ...pos, T };
+}
+
+// ---------- main entry ----------
+
+function runScenario(input) {
+  if (!input || typeof input !== 'object') throw new BlockedError('INVALID_INPUT', 'input object required');
+  const { asOf, client, marketData, scenario, user } = input;
+  if (typeof asOf !== 'string' || !client || typeof client.id !== 'string' || !Array.isArray(client.portfolio)) {
+    throw new BlockedError('INVALID_INPUT', 'asOf, client.id and client.portfolio are required');
+  }
+  // Entitlement is checked first: an unauthorized user learns nothing else about the client.
+  if (!user || typeof user.id !== 'string' || !Array.isArray(user.entitlements)) throw new BlockedError('INVALID_INPUT', 'user with entitlements is required');
+  if (!user.entitlements.includes(client.id)) throw new BlockedError('ENTITLEMENT_DENIED', `User ${user.id} is not entitled to client ${client.id}`, { userId: user.id, clientId: client.id });
+
+  if (!scenario || typeof scenario.id !== 'string' || !scenario.rates || !scenario.credit) throw new BlockedError('INVALID_INPUT', 'scenario with rates and credit is required');
+  const gov = { ...DEFAULT_GOVERNANCE, ...(input.governance || {}) };
+  const rateBps = rateNodesBp(scenario.rates);
+  if (rateBps.some(bp => !Number.isFinite(bp) || Math.abs(bp) > gov.maxAbsRateShiftBp)) throw new BlockedError('SCENARIO_OUT_OF_LIMITS', `Rate shift beyond +/-${gov.maxAbsRateShiftBp}bp`, { rateBps });
+  if (!Number.isFinite(scenario.credit.bp) || scenario.credit.bp < gov.minCreditShiftBp || scenario.credit.bp > gov.maxCreditShiftBp) throw new BlockedError('SCENARIO_OUT_OF_LIMITS', `Credit shift outside [${gov.minCreditShiftBp}, ${gov.maxCreditShiftBp}]bp`, { creditBp: scenario.credit.bp });
+
+  const curve = marketData && marketData.curve;
+  const spreads = marketData && marketData.spreads;
+  if (!curve || typeof curve.asOf !== 'string' || !Array.isArray(curve.points) || curve.points.length === 0) throw new BlockedError('MARKET_DATA_MISSING', 'Zero curve missing', { field: 'curve' });
+  if (!spreads || typeof spreads.asOf !== 'string' || !spreads.byRating || typeof spreads.byRating !== 'object') throw new BlockedError('MARKET_DATA_MISSING', 'Credit spreads missing', { field: 'spreads' });
+  checkFresh('curve', curve.asOf, asOf, gov);
+  checkFresh('spreads', spreads.asOf, asOf, gov);
+
+  const baseZeroAt = interpolateZero(curve.points);
+  const shiftAt = rateShiftBpAt(scenario.rates);
+  const scenarioZeroAt = t => baseZeroAt(t) + shiftAt(t) / 10000;
+  const positions = client.portfolio.map(p => validatePosition(p, asOf));
+  const creditBp = scenario.credit.bp;
+
+  const rows = positions.map(pos => {
+    const spreadBp = pos.rating === 'GOV' ? 0 : requireSpread(spreads.byRating, pos.rating);
+    const base = priceBond(pos, asOf, baseZeroAt, spreadBp);
+    const scen = priceBond(pos, asOf, scenarioZeroAt, spreadBp + (pos.rating === 'GOV' ? 0 : creditBp));
+    const scale = pos.notional / 100;
+    const baseMv = base.clean * scale;
+    const scenMv = scen.clean * scale;
+    const pnl = scenMv - baseMv;
+    const { dv01, cs01 } = computeExposures(pos, asOf, baseZeroAt, spreadBp);
+    return {
+      id: pos.id, issuer: pos.issuer, sector: pos.sector, rating: pos.rating, coupon: pos.coupon,
+      maturity: pos.maturity, notional: pos.notional, yearsToMaturity: base.T,
+      baseCleanPrice: base.clean, scenarioCleanPrice: scen.clean,
+      baseMv, scenMv, pnl, pnlPct: baseMv ? (pnl / baseMv) * 100 : 0, dv01, cs01,
+    };
+  });
+
+  const totals = sumRows(rows);
+  for (const r of rows) r.contributionPct = totals.pnl ? (r.pnl / totals.pnl) * 100 : 0;
+  const drivers = [...rows].sort((a, b) => Math.abs(b.pnl) - Math.abs(a.pnl)).slice(0, 3);
+
+  const result = {
+    status: 'OK',
+    blocked: null,
+    client: { id: client.id, name: client.name },
+    asOf,
+    marketDataAsOf: { curve: curve.asOf, spreads: spreads.asOf },
+    scenario: { id: scenario.id, name: scenario.name, description: scenario.description || '', source: scenario.source || 'catalog', rates: scenario.rates, credit: scenario.credit },
+    totals,
+    positions: rows,
+    drivers,
+    facts: [],
+    meta: { engineVersion: ENGINE_VERSION, factsHash: '', scenarioHash: '' },
+  };
+  result.facts = buildFacts(result);
+  guardFinite(result);
+  result.meta.factsHash = hashString(stableStringify(result.facts.map(f => [f.id, f.text])));
+  result.meta.scenarioHash = hashString(stableStringify({ id: scenario.id, rates: scenario.rates, credit: scenario.credit }));
+  return result;
+}
+
+function sumRows(rows) {
+  const sum = k => rows.reduce((s, r) => s + r[k], 0);
+  const baseMv = sum('baseMv');
+  const scenMv = sum('scenMv');
+  const dv01 = sum('dv01');
+  const cs01 = sum('cs01');
+  const pnl = scenMv - baseMv;
+  return { baseMv, scenMv, pnl, pnlPct: baseMv ? (pnl / baseMv) * 100 : 0, dv01, cs01, effDuration: baseMv ? (dv01 / baseMv) * 10000 : 0, positions: rows.length };
+}
+
+// ---------- facts (engine-owned numbers; the only numeric source the narrative may quote) ----------
+
+function round(x, d) {
+  const f = Math.pow(10, d);
+  return Math.round(x * f) / f;
+}
+
+function withCommas(intStr) {
+  return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function fmtMoney(n, { sign = false, decimals = 0 } = {}) {
+  const neg = n < 0 || Object.is(n, -0);
+  const abs = Math.abs(n);
+  const body = decimals ? abs.toFixed(decimals) : withCommas(String(Math.round(abs)));
+  return (neg ? '-' : sign ? '+' : '') + '$' + body;
+}
+
+function fmtMoneyM(n) {
+  return fmtMoney(n, { sign: true, decimals: 2 }) + 'm';
+}
+
+function fmtPct(n, sign = true) {
+  const r = round(n, 2);
+  return (r > 0 && sign ? '+' : '') + r.toFixed(2) + '%';
+}
+
+function fmtBp(bp) {
+  return (bp > 0 ? '+' : '') + bp + ' bp';
+}
+
+function scenarioRateText(scenario) {
+  if (scenario.rates.type === 'parallel') return fmtBp(scenario.rates.bp);
+  return scenario.rates.points.map(p => `${p.bp > 0 ? '+' : ''}${p.bp} bp at ${p.t}y`).join(' to ');
+}
+
+function fact(id, label, text, value, unit) {
+  return { id, label, text, value, unit };
+}
+
+function issuerLabel(p) {
+  return `${p.issuer} ${p.coupon.toFixed(2)}% ${p.maturity.slice(0, 4)}`;
+}
+
+// Signed facts only. Publishing absolute values would let a sign flip ("a gain of $X" for a loss) pass
+// the allow-list; strictness here is the point. The narrative must keep the engine's sign verbatim.
+function pushPnlFacts(f, prefix, label, pnl, pnlPct, withM) {
+  f.push(fact(`${prefix}.pnl`, `${label} P&L`, fmtMoney(pnl, { sign: true }), pnl, 'USD'));
+  if (pnlPct !== undefined) f.push(fact(`${prefix}.pnl_pct`, `${label} P&L %`, fmtPct(pnlPct), pnlPct, 'pct'));
+  if (withM) f.push(fact(`${prefix}.pnl_m`, `${label} P&L ($m)`, fmtMoneyM(pnl / 1e6), pnl / 1e6, 'USDm'));
+}
+
+function buildFacts(r) {
+  const f = [];
+  const t = r.totals;
+  f.push(fact('client.name', 'Client', r.client.name, null, 'text'));
+  f.push(fact('market.as_of', 'Market data as of', r.marketDataAsOf.curve, null, 'date'));
+  f.push(fact('scenario.name', 'Scenario', r.scenario.name, null, 'text'));
+  f.push(fact('scenario.rate_shift', 'Rate shift', scenarioRateText(r.scenario), null, 'bp'));
+  f.push(fact('scenario.credit_shift', 'Credit spread shift', fmtBp(r.scenario.credit.bp), r.scenario.credit.bp, 'bp'));
+  f.push(fact('portfolio.positions', 'Positions', String(t.positions), t.positions, 'count'));
+  f.push(fact('portfolio.base_mv', 'Base market value', fmtMoney(t.baseMv), t.baseMv, 'USD'));
+  f.push(fact('portfolio.scenario_mv', 'Scenario market value', fmtMoney(t.scenMv), t.scenMv, 'USD'));
+  pushPnlFacts(f, 'portfolio', 'Portfolio', t.pnl, t.pnlPct, true);
+  f.push(fact('portfolio.dv01', 'DV01 (rates)', fmtMoney(t.dv01) + ' per bp', t.dv01, 'USD/bp'));
+  f.push(fact('portfolio.cs01', 'CS01 (credit spreads)', fmtMoney(t.cs01) + ' per bp', t.cs01, 'USD/bp'));
+  f.push(fact('portfolio.duration', 'Effective duration', t.effDuration.toFixed(2) + ' years', t.effDuration, 'years'));
+  const ordinals = ['Top driver', 'Second driver', 'Third driver'];
+  r.drivers.forEach((d, i) => {
+    f.push(fact(`driver.${i + 1}.name`, ordinals[i], issuerLabel(d), null, 'text'));
+    pushPnlFacts(f, `driver.${i + 1}`, ordinals[i], d.pnl, undefined, true);
+  });
+  r.positions.forEach(p => {
+    f.push(fact(`position.${p.id}.name`, 'Holding', issuerLabel(p), null, 'text'));
+    pushPnlFacts(f, `position.${p.id}`, issuerLabel(p), p.pnl, p.pnlPct, false);
+  });
+  return f;
+}
+
+;
+// ---- narrative.js ----
+// narrative.js — the LLM may write words, never numbers.
+//
+// The engine owns every number (facts). A draft is only accepted if every numeric token in it is
+// one the engine published. Strict by design: re-expressions ("$2.35m" for "$2,345,678") are rejected;
+// if a format is wanted, the engine must publish it as a fact.
+
+const NARRATIVE_RULES = {
+  maxWords: 160,
+  prohibited: ['guarantee', 'guaranteed', 'risk-free', 'will rise', 'will fall', 'will definitely', 'you should', 'we recommend', 'buy now', 'sell now', 'sure thing'],
+};
+
+// Canonical numeric tokens: sign-aware (even across a currency symbol), comma-stripped, date-safe
+// ("2026-12-18" -> 2026, 12, 18).
+function numericTokens(text) {
+  const s = String(text)
+    // Risk-metric identifiers carry digits but are not numbers (DV01, CS01, PV01).
+    .replace(/\b(?:DV01|CS01|PV01)\b/gi, '')
+    .replace(/[\u2212\u2013\u2014]/g, '-')
+    .replace(/(\d)-(\d)/g, '$1 $2');
+  const re = /[+-]?(?:[$\u20ac\u00a3]\s*)?\d{1,3}(?:,\d{3})+(?:\.\d+)?|[+-]?(?:[$\u20ac\u00a3]\s*)?\d+(?:\.\d+)?/g;
+  return (s.match(re) || []).map(tok => String(parseFloat(tok.replace(/[$\u20ac\u00a3,\s]/g, ''))));
+}
+
+function buildAllowList(facts) {
+  return new Set((facts || []).flatMap(f => numericTokens(f.text)));
+}
+
+function validateNarrative(draft, facts, rules = NARRATIVE_RULES) {
+  const reasons = [];
+  const text = String(draft == null ? '' : draft);
+  if (!text.trim()) reasons.push({ code: 'EMPTY', detail: 'Draft is empty.' });
+
+  // Line-leading enumerators ("1. ...", "2) ...") are structure, not facts.
+  const stripped = text.split('\n').map(l => l.replace(/^\s*\d{1,2}[.)]\s+/, '')).join('\n');
+  const tokens = numericTokens(stripped);
+  const allow = buildAllowList(facts);
+  const bad = [...new Set(tokens.filter(t => !allow.has(t)))];
+  if (bad.length) reasons.push({ code: 'UNAPPROVED_NUMBER', tokens: bad, detail: `Numbers not published by the engine: ${bad.join(', ')}` });
+
+  const lower = text.toLowerCase();
+  const hits = (rules.prohibited || []).filter(p => lower.includes(p));
+  if (hits.length) reasons.push({ code: 'PROHIBITED_LANGUAGE', phrases: hits, detail: `Prohibited language: ${hits.join('; ')}` });
+
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  if (words > rules.maxWords) reasons.push({ code: 'TOO_LONG', words, max: rules.maxWords, detail: `${words} words (max ${rules.maxWords})` });
+
+  return {
+    status: reasons.length ? 'REJECTED' : 'PASS',
+    reasons,
+    stats: { words, numbersFound: tokens.length, numbersApproved: tokens.length - tokens.filter(t => !allow.has(t)).length },
+  };
+}
+
+function factText(facts, id) {
+  const f = facts.find(x => x.id === id);
+  return f ? f.text : '';
+}
+
+// Offline fallback draft built from facts only. Always passes the validator (the eval checks that).
+function templateDraft(run) {
+  const F = id => factText(run.facts, id);
+  const d = run.drivers.map((_, i) => `${F(`driver.${i + 1}.name`)} (${F(`driver.${i + 1}.pnl`)})`).join(', ');
+  return [
+    `${F('scenario.name')} — illustrative impact for ${F('client.name')} (simulated data, market data as of ${F('market.as_of')}).`,
+    '',
+    `Portfolio value moves from ${F('portfolio.base_mv')} to ${F('portfolio.scenario_mv')}, a change of ${F('portfolio.pnl')} (${F('portfolio.pnl_pct')}). Rates exposure is DV01 ${F('portfolio.dv01')} (effective duration ${F('portfolio.duration')}); credit spread exposure is CS01 ${F('portfolio.cs01')}.`,
+    '',
+    `Main drivers: ${d}.`,
+    '',
+    'Discussion points for the meeting: whether to hedge part of the duration exposure; whether the credit spread exposure is intentional; relative positioning across the curve. Illustrative only. Simulated data. Not investment advice.',
+  ].join('\n');
+}
+
+// Prompt to paste into an approved LLM (Copilot etc.). The draft that comes back goes through validateNarrative.
+// The self-check rule is generated from NARRATIVE_RULES so the prompt and the validator stay in sync.
+function buildPrompt(run) {
+  const factLines = run.facts.map(f => `- ${f.label}: ${f.text}`).join('\n');
+  return [
+    'You are drafting talking points for a Relationship Manager who is preparing for a client meeting.',
+    '',
+    'Rules:',
+    '- Use ONLY the numbers listed under FACTS. Copy each number exactly as written: same sign, same unit, same rounding.',
+    '- Do not round, convert units, add digits, or compute any new number. Do not use numbered lists.',
+    '- No investment advice, no buy/sell recommendations, no guarantees, no predictions about what markets will do.',
+    '- Length: about a hundred and twenty words. Three short parts: portfolio impact, main drivers, neutral discussion points.',
+    '- End with exactly this line: "Illustrative only. Simulated data. Not investment advice."',
+    `- Self-check before returning: every number you wrote must appear verbatim under FACTS; none of these words may appear: ${NARRATIVE_RULES.prohibited.join(', ')}; no numbered lists; at most ${NARRATIVE_RULES.maxWords} words. If a check fails, fix the draft silently — do not explain.`,
+    '',
+    `SCENARIO: ${run.scenario.name}`,
+    `CLIENT: ${run.client.name}`,
+    '',
+    'FACTS:',
+    factLines,
+  ].join('\n');
+}
+
+;
+// ---- workflow.js ----
+// workflow.js — brief lifecycle: VALIDATED -> PENDING_DESK -> APPROVED -> export. Four-eyes, audited.
+// A brief is a validated narrative bound to one engine run (facts hash). Any change to the draft
+// or the numbers means a new brief.
+
+
+const BRIEF_STATUSES = ['DRAFT', 'VALIDATED', 'PENDING_DESK', 'APPROVED'];
+
+const AUDIT_REQUIRED_FIELDS = ['briefId', 'clientId', 'scenarioId', 'asOf', 'marketDataAsOf', 'engineVersion', 'scenarioHash', 'factsHash', 'draftHash', 'requestedBy', 'approvedBy', 'approvedAt', 'status'];
+
+function createBrief({ run, draft, validation, now }) {
+  if (!run || run.status !== 'OK') throw new BlockedError('INVALID_INPUT', 'A brief requires an OK engine run');
+  if (!validation || validation.status !== 'PASS') throw new BlockedError('NARRATIVE_REJECTED', 'Draft failed validation', validation ? validation.reasons : null);
+  const draftHash = hashString(draft);
+  return {
+    briefId: 'BRF-' + hashString(run.meta.factsHash + draftHash).slice(0, 8),
+    status: 'VALIDATED',
+    clientId: run.client.id,
+    clientName: run.client.name,
+    scenarioId: run.scenario.id,
+    scenarioName: run.scenario.name,
+    asOf: run.asOf,
+    marketDataAsOf: run.marketDataAsOf,
+    engineVersion: run.meta.engineVersion,
+    scenarioHash: run.meta.scenarioHash,
+    factsHash: run.meta.factsHash,
+    draftHash,
+    draft,
+    totals: run.totals,
+    requestedBy: null,
+    requestedAt: null,
+    approvedBy: null,
+    approvedAt: null,
+    createdAt: now,
+  };
+}
+
+function requestDeskApproval(brief, user, now) {
+  if (!brief || brief.status !== 'VALIDATED') throw new BlockedError('INVALID_STATE', `Cannot request approval from status ${brief && brief.status}`);
+  if (!user || user.role !== 'rm') throw new BlockedError('ROLE_DENIED', 'Only an RM can request desk approval');
+  return { ...brief, status: 'PENDING_DESK', requestedBy: user.id, requestedAt: now };
+}
+
+function approveBrief(brief, user, now) {
+  if (!brief || brief.status !== 'PENDING_DESK') throw new BlockedError('INVALID_STATE', `Cannot approve from status ${brief && brief.status}`);
+  if (!user || user.role !== 'desk') throw new BlockedError('ROLE_DENIED', 'Only the desk can approve');
+  if (user.id === brief.requestedBy) throw new BlockedError('ROLE_DENIED', 'Four-eyes: approver must differ from requester');
+  const approved = { ...brief, status: 'APPROVED', approvedBy: user.id, approvedAt: now };
+  return { brief: approved, audit: auditRecord(approved) };
+}
+
+function auditRecord(brief) {
+  const rec = {};
+  for (const k of AUDIT_REQUIRED_FIELDS) {
+    if (k === 'briefId') rec[k] = brief.briefId;
+    else if (k === 'clientId') rec[k] = brief.clientId;
+    else if (k === 'scenarioId') rec[k] = brief.scenarioId;
+    else if (k === 'asOf') rec[k] = brief.asOf;
+    else if (k === 'marketDataAsOf') rec[k] = brief.marketDataAsOf;
+    else if (k === 'engineVersion') rec[k] = brief.engineVersion;
+    else if (k === 'scenarioHash') rec[k] = brief.scenarioHash;
+    else if (k === 'factsHash') rec[k] = brief.factsHash;
+    else if (k === 'draftHash') rec[k] = brief.draftHash;
+    else if (k === 'requestedBy') rec[k] = brief.requestedBy;
+    else if (k === 'approvedBy') rec[k] = brief.approvedBy;
+    else if (k === 'approvedAt') rec[k] = brief.approvedAt;
+    else if (k === 'status') rec[k] = brief.status;
+  }
+  return rec;
+}
+
+function exportBrief(brief) {
+  if (!brief || brief.status !== 'APPROVED') throw new BlockedError('NOT_APPROVED', 'Export requires an APPROVED brief');
+  return buildExportText(brief);
+}
+
+function buildExportText(brief) {
+  return [
+    '# Client Scenario Brief (SIMULATED)',
+    '',
+    '> SIMULATED DATA - SYNTHETIC - NOT FOR CLIENT USE',
+    '> Illustrative only. Not investment advice.',
+    '',
+    `- Client: ${brief.clientName}`,
+    `- Scenario: ${brief.scenarioName}`,
+    `- Market data as of: ${brief.marketDataAsOf.curve}`,
+    `- Engine: v${brief.engineVersion}`,
+    `- Brief: ${brief.briefId} | status: ${brief.status}`,
+    `- Facts hash: ${brief.factsHash}`,
+    `- Draft hash: ${brief.draftHash}`,
+    `- Requested by: ${brief.requestedBy} | Approved by: ${brief.approvedBy} at ${brief.approvedAt}`,
+    '',
+    brief.draft,
+    '',
+  ].join('\n');
+}
+
+;
+// ---- app.js ----
+// app.js — Client Scenario Studio UI. Vanilla JS, no dependencies, works from file:// once built.
+// Every number on screen comes from the engine; the LLM (if used) only supplies words that pass the validator.
+
+
+
+
+
+const state = {
+  role: 'rm',
+  clientId: 'northwind',
+  scenarioId: 'rates_up_50',
+  customRate: 50,
+  customCredit: 0,
+  faults: { staleCurve: false, missingSpreadBBB: false },
+  run: null,
+  blocked: null,
+  tab: 'template',
+  draft: '',
+  validation: null,
+  brief: null,
+  audit: [],
+  modal: null,
+  toast: null,
+};
+
+const user = () => DEMO_USERS[state.role];
+const client = () => SYNTHETIC_CLIENTS.find(c => c.id === state.clientId);
+const entitled = (u, c) => u.entitlements.includes(c.id);
+const now = () => new Date().toISOString();
+const money = n => fmtMoney(n);
+const moneySigned = n => fmtMoney(n, { sign: true });
+const pct = n => (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+const cls = n => (n < 0 ? 'neg' : n > 0 ? 'pos' : '');
+
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'checked') el.checked = true;
+    else if (k === 'disabled') el.disabled = true;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  if (props && props.value != null) el.value = props.value;
+  return el;
+}
+
+function marketData() {
+  const md = JSON.parse(JSON.stringify(SYNTHETIC_MARKET_DATA));
+  if (state.faults.staleCurve) md.curve.asOf = '2026-12-11';
+  if (state.faults.missingSpreadBBB) delete md.spreads.byRating.BBB;
+  return md;
+}
+
+function toast(kind, text) {
+  state.toast = { kind, text };
+  setTimeout(() => { state.toast = null; render(); }, 3800);
+}
+function blockedToast(e) {
+  toast('bad', e instanceof BlockedError ? `BLOCKED — ${e.code}: ${e.message}` : `Error: ${e.message}`);
+}
+
+async function copyText(text, okMsg = 'Copied to clipboard') {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = h('textarea', { style: 'position:fixed;left:-9999px;opacity:0' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast('good', okMsg);
+  render();
+}
+
+function download(name, text, type = 'text/plain') {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  a.remove();
+}
+
+// ---------- actions ----------
+
+function doRun() {
+  try {
+    const custom = state.scenarioId === 'custom' ? { rateBp: Number(state.customRate), creditBp: Number(state.customCredit) } : null;
+    const scenario = resolveScenario(state.scenarioId, custom, SYNTHETIC_SCENARIOS);
+    const run = runScenario({ asOf: DEMO_VALUATION_DATE, client: client(), marketData: marketData(), scenario, user: user() });
+    state.run = run;
+    state.blocked = null;
+    state.brief = null;
+    state.validation = null;
+    state.tab = 'template';
+    state.draft = templateDraft(run);
+  } catch (e) {
+    if (!(e instanceof BlockedError)) throw e;
+    state.run = null;
+    state.blocked = { code: e.code, message: e.message, details: e.details };
+    state.brief = null;
+    state.validation = null;
+  }
+  render();
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  state.draft = tab === 'template' && state.run ? templateDraft(state.run) : '';
+  state.validation = null;
+  render();
+}
+
+function createBriefAction() {
+  if (!state.run) return;
+  const v = validateNarrative(state.draft, state.run.facts);
+  state.validation = v;
+  if (v.status !== 'PASS') {
+    toast('bad', 'Draft REJECTED — fix the highlighted numbers before creating a brief.');
+    render();
+    return;
+  }
+  state.brief = createBrief({ run: state.run, draft: state.draft, validation: v, now: now() });
+  toast('good', 'Brief created — status VALIDATED');
+  render();
+}
+
+function requestAction() {
+  try {
+    state.brief = requestDeskApproval(state.brief, user(), now());
+    toast('good', 'Desk approval requested — switch to the Desk role to approve');
+  } catch (e) { blockedToast(e); }
+  render();
+}
+
+function approveAction() {
+  try {
+    const { brief, audit } = approveBrief(state.brief, user(), now());
+    state.brief = brief;
+    state.audit.push({ seq: state.audit.length + 1, ...audit });
+    toast('good', 'APPROVED — export is now unlocked');
+  } catch (e) { blockedToast(e); }
+  render();
+}
+
+function exportAction() {
+  try {
+    state.modal = exportBrief(state.brief);
+  } catch (e) { blockedToast(e); }
+  render();
+}
+
+// ---------- rendering ----------
+
+function header() {
+  const u = user();
+  return h('header', null,
+    h('div', null,
+      h('h1', null, 'Client Scenario Studio'),
+      h('div', { class: 'sub' }, 'Deterministic scenario engine · grounded narrative · four-eyes approval · engine v' + ENGINE_VERSION)),
+    h('div', { class: 'row' },
+      h('span', { class: 'muted' }, 'Acting as'),
+      h('div', { class: 'seg' },
+        h('button', { class: state.role === 'rm' ? 'on' : '', onclick: () => { state.role = 'rm'; render(); } }, 'RM · demo.rm'),
+        h('button', { class: state.role === 'desk' ? 'on' : '', onclick: () => { state.role = 'desk'; render(); } }, 'Desk approver · demo.desk')),
+      h('span', { class: 'chip' }, 'entitled to: ' + u.entitlements.join(', '))));
+}
+
+function leftPanel() {
+  const u = user();
+  const c = client();
+  const canSee = entitled(u, c);
+
+  const clientSelect = h('select', { onchange: e => { state.clientId = e.target.value; render(); } },
+    SYNTHETIC_CLIENTS.map(x => h('option', { value: x.id }, `${x.name}${entitled(u, x) ? '' : '  (not entitled)'}`)));
+  clientSelect.value = state.clientId;
+
+  const radios = SYNTHETIC_SCENARIOS.map(s => h('label', { class: 'radio' + (state.scenarioId === s.id ? ' on' : '') },
+    h('input', { type: 'radio', name: 'scenario', value: s.id, checked: state.scenarioId === s.id, onchange: () => { state.scenarioId = s.id; render(); } }),
+    h('div', null, h('div', { class: 'n' }, s.name), h('div', { class: 'd' }, s.description))));
+  radios.push(h('label', { class: 'radio' + (state.scenarioId === 'custom' ? ' on' : '') },
+    h('input', { type: 'radio', name: 'scenario', value: 'custom', checked: state.scenarioId === 'custom', onchange: () => { state.scenarioId = 'custom'; render(); } }),
+    h('div', null, h('div', { class: 'n' }, 'Custom (bounded)'), h('div', { class: 'd' }, 'Try to exceed the limits — the engine blocks, it never clamps.'))));
+
+  const customBox = state.scenarioId === 'custom'
+    ? h('div', null,
+      h('label', { class: 'f' }, 'Rate shift (bp) — governed limit ±200'),
+      h('input', { type: 'number', value: state.customRate, oninput: e => { state.customRate = e.target.value; } }),
+      h('label', { class: 'f' }, 'Credit spread shift (bp) — governed range -100 to +300'),
+      h('input', { type: 'number', value: state.customCredit, oninput: e => { state.customCredit = e.target.value; } }))
+    : null;
+
+  const md = marketData();
+  return h('aside', null,
+    h('div', { class: 'card' },
+      h('h2', null, h('span', null, h('span', { class: 'step' }, '1'), 'Client'), h('span', { class: 'chip' + (canSee ? ' ok' : ' bad') }, canSee ? 'entitled' : '🔒 not entitled')),
+      clientSelect,
+      h('div', { class: 'muted', style: 'margin-top:6px' }, `${c.type} · ${c.brief}`),
+      canSee ? null : h('div', { class: 'muted', style: 'color:var(--amber);margin-top:6px' }, `${u.id} is not entitled to this client. Running will be blocked and no portfolio data will be returned (need-to-know).`)),
+    h('div', { class: 'card' },
+      h('h2', null, h('span', null, h('span', { class: 'step' }, '2'), 'Scenario'), h('span', { class: 'chip' }, 'governed catalog')),
+      radios, customBox),
+    h('div', { class: 'card' },
+      h('h2', null, h('span', null, h('span', { class: 'step' }, '3'), 'Market data & faults')),
+      h('div', { class: 'muted' }, `Valuation date ${DEMO_VALUATION_DATE} · curve as of ${md.curve.asOf} · spreads as of ${md.spreads.asOf} · all SYNTHETIC`),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.faults.staleCurve, onchange: e => { state.faults.staleCurve = e.target.checked; render(); } }),
+        h('span', null, 'Inject stale curve', h('div', { class: 'd' }, 'Curve as of 2026-12-11 → expect MARKET_DATA_STALE'))),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.faults.missingSpreadBBB, onchange: e => { state.faults.missingSpreadBBB = e.target.checked; render(); } }),
+        h('span', null, 'Remove BBB spread', h('div', { class: 'd' }, 'A holding needs it → expect MARKET_DATA_MISSING, never a silent zero'))),
+      h('button', { class: 'primary', style: 'margin-top:10px', onclick: doRun }, 'Run scenario')));
+}
+
+function kpi(label, value, sub, klass = '') {
+  return h('div', { class: 'kpi' }, h('div', { class: 'l' }, label), h('div', { class: 'v ' + klass }, value), sub ? h('div', { class: 's' }, sub) : null);
+}
+
+function middlePanel() {
+  if (state.blocked) {
+    const b = state.blocked;
+    return h('main', null,
+      h('div', { class: 'block' },
+        h('div', { class: 'code' }, '⛔ BLOCKED — ' + b.code),
+        h('div', { class: 'msg' }, b.message),
+        b.details ? h('div', { class: 'mono' }, JSON.stringify(b.details)) : null,
+        h('div', { class: 'msg muted' }, 'Fail-closed: no portfolio value, no P&L, no facts were computed or returned.')),
+      h('div', { class: 'card' }, h('h2', null, 'Positions'), h('div', { class: 'empty' }, 'Nothing to show for a blocked run.')));
+  }
+  const r = state.run;
+  if (!r) {
+    return h('main', null, h('div', { class: 'card' }, h('h2', null, 'Results'), h('div', { class: 'empty' }, 'Pick a client and a governed scenario, then Run. Numbers come from the engine only; the LLM never computes.')));
+  }
+  const t = r.totals;
+  const rows = r.positions.map(p => h('tr', null,
+    h('td', null, p.issuer, h('div', { class: 'muted' }, `${p.coupon.toFixed(2)}% · ${p.maturity.slice(0, 7)} · ${p.rating} · ${p.sector}`)),
+    h('td', null, money(p.notional)),
+    h('td', null, money(p.baseMv)),
+    h('td', { class: cls(p.pnl) }, moneySigned(p.pnl)),
+    h('td', { class: cls(p.pnl) }, pct(p.pnlPct)),
+    h('td', null, money(p.dv01)),
+    h('td', null, p.rating === 'GOV' ? '—' : money(p.cs01))));
+  return h('main', null,
+    h('div', { class: 'row', style: 'margin-bottom:8px' },
+      h('span', { class: 'chip ok' }, 'engine: ' + r.scenario.name),
+      h('span', { class: 'chip' }, 'source: ' + r.scenario.source),
+      h('span', { class: 'chip' }, 'market data as of ' + r.marketDataAsOf.curve),
+      h('span', { class: 'chip' }, 'facts ' + r.facts.length),
+      h('span', { class: 'chip' }, 'facts hash ' + r.meta.factsHash)),
+    h('div', { class: 'kpis' },
+      kpi('Base value', money(t.baseMv), `${t.positions} positions`),
+      kpi('Scenario value', money(t.scenMv), r.scenario.name),
+      kpi('P&L', moneySigned(t.pnl), 'full repricing', cls(t.pnl)),
+      kpi('P&L %', pct(t.pnlPct), 'of base value', cls(t.pnl)),
+      kpi('DV01', money(t.dv01), 'per bp, bump-and-reprice'),
+      kpi('CS01', money(t.cs01), 'per bp, credit only')),
+    h('div', { class: 'card' },
+      h('h2', null, 'Positions', h('span', { class: 'chip' }, 'effective duration ' + t.effDuration.toFixed(2) + 'y')),
+      h('div', { class: 'tw' },
+        h('table', null,
+          h('thead', null, h('tr', null, ['Issuer', 'Notional', 'Base MV', 'P&L', 'P&L %', 'DV01', 'CS01'].map(x => h('th', null, x)))),
+          h('tbody', null, rows,
+            h('tr', { class: 'total' }, h('td', null, 'Portfolio'), h('td', null, money(r.positions.reduce((s, p) => s + p.notional, 0))),
+              h('td', null, money(t.baseMv)), h('td', { class: cls(t.pnl) }, moneySigned(t.pnl)), h('td', { class: cls(t.pnl) }, pct(t.pnlPct)), h('td', null, money(t.dv01)), h('td', null, money(t.cs01)))))),
+      h('div', { style: 'margin-top:8px' }, h('span', { class: 'muted' }, 'Top drivers: '), r.drivers.map((d, i) => h('span', { class: 'chip ' + cls(d.pnl) }, `${['top', '2nd', '3rd'][i]}: ${d.issuer} ${moneySigned(d.pnl)}`))),
+      h('div', { class: 'muted', style: 'margin-top:6px' }, 'Why CS01 = DV01 per corporate position: in a Z-spread model a 1bp parallel spread bump and a 1bp parallel rate bump add the same 1bp to every discount rate, so the price change is identical by construction. Government bonds carry no spread risk (—).'),
+    ),
+    h('div', { class: 'card' },
+      h('details', null,
+        h('summary', null, `Engine-owned facts (${r.facts.length}) — the only numbers the narrative may quote`),
+        h('div', { class: 'facts' }, r.facts.map(f => h('div', null, h('span', { class: 'k' }, f.label), h('span', { class: 'v' }, f.text)))))));
+}
+
+function pipeline() {
+  const s = state.brief ? state.brief.status : 'DRAFT';
+  const order = ['DRAFT', 'VALIDATED', 'PENDING_DESK', 'APPROVED'];
+  const idx = order.indexOf(s);
+  const steps = ['Draft', 'Validated', 'Pending desk', 'Approved'];
+  const els = [];
+  steps.forEach((label, i) => {
+    if (i) els.push(h('span', { class: 'ar' }, '→'));
+    els.push(h('div', { class: 'st ' + (i < idx ? 'done' : i === idx ? 'active' : '') }, label));
+  });
+  return h('div', { class: 'pipe' }, els);
+}
+
+function rightPanel() {
+  const r = state.run;
+  const b = state.brief;
+  const u = user();
+
+  const narrative = h('div', { class: 'card' },
+    h('h2', null, 'Narrative', h('span', { class: 'chip' }, 'LLM writes words, never numbers')),
+    r ? h('div', null,
+      h('div', { class: 'tabs' },
+        h('button', { class: state.tab === 'template' ? 'on' : '', onclick: () => switchTab('template') }, 'Template draft (offline)'),
+        h('button', { class: state.tab === 'llm' ? 'on' : '', onclick: () => switchTab('llm') }, 'LLM draft (paste from Copilot)')),
+      state.tab === 'llm'
+        ? h('div', { class: 'row', style: 'margin-bottom:8px' },
+          h('button', { onclick: () => copyText(buildPrompt(r), 'Prompt copied — paste into an approved LLM, then paste the draft back') }, 'Copy LLM prompt'),
+          h('span', { class: 'muted' }, 'The prompt contains only engine facts. The draft comes back here for validation.'))
+        : null,
+      h('textarea', { value: state.draft, placeholder: state.tab === 'llm' ? 'Paste the LLM draft here, then Validate…' : '', oninput: e => { state.draft = e.target.value; } }),
+      h('div', { class: 'row', style: 'margin-top:8px' },
+        h('button', { class: 'go', onclick: () => { state.validation = validateNarrative(state.draft, r.facts); render(); } }, 'Validate draft'),
+        state.tab === 'template' ? h('button', { class: 'ghost', onclick: () => { state.draft = templateDraft(r); state.validation = null; render(); } }, 'Reset to template') : null,
+        h('button', { class: 'desk', onclick: createBriefAction, disabled: !!b }, b ? 'Brief created' : 'Create brief')),
+      state.validation ? verdict(state.validation) : null,
+      !state.validation ? h('div', { class: 'muted', style: 'margin-top:6px' }, 'Validator: every number in the draft must be one the engine published (exact sign and rounding); no advice, guarantees or predictions; max 160 words.') : null)
+    : h('div', { class: 'empty' }, 'Run a scenario first.'));
+
+  const approval = h('div', { class: 'card' },
+    h('h2', null, 'Approval & export', h('span', { class: 'chip' }, 'role: ' + u.role)),
+    pipeline(),
+    b ? h('div', { class: 'muted', style: 'margin-bottom:8px' },
+      `Brief ${b.briefId} · requested by ${b.requestedBy || '—'} · approved by ${b.approvedBy || '—'}`)
+    : h('div', { class: 'muted', style: 'margin-bottom:8px' }, 'No brief yet. Validate a draft, then Create brief.'),
+    h('div', { class: 'row' },
+      b && b.status === 'VALIDATED' ? h('button', { onclick: requestAction }, 'Request desk approval (RM)') : null,
+      b && b.status === 'PENDING_DESK' ? h('button', { class: 'go', onclick: approveAction }, 'Approve (Desk)') : null,
+      h('button', { class: 'desk', onclick: exportAction }, 'Export approved brief'),
+      h('button', { class: 'ghost', onclick: () => download('client-scenario-audit-log.json', JSON.stringify(state.audit, null, 2), 'application/json') }, 'Download audit log')),
+    h('div', { class: 'muted', style: 'margin-top:6px' }, 'Four-eyes: the requester can never approve their own brief. Export is blocked until APPROVED — try it early and watch it fail closed.'));
+
+  const audit = h('div', { class: 'card' },
+    h('h2', null, 'Audit log', h('span', { class: 'chip' }, state.audit.length + ' record' + (state.audit.length === 1 ? '' : 's'))),
+    state.audit.length
+      ? h('div', { class: 'audit' }, state.audit.map(a => JSON.stringify(a)).join('\n'))
+      : h('div', { class: 'empty' }, 'Each approval writes a record binding client, scenario, engine version, facts hash, draft hash, requester and approver. (Demo: in-memory only.)'));
+
+  return h('aside', null, narrative, approval, audit);
+}
+
+function verdict(v) {
+  if (v.status === 'PASS') {
+    return h('div', { class: 'verdict pass' }, `PASS — ${v.stats.numbersApproved} numbers, all engine-published · ${v.stats.words} words`);
+  }
+  return h('div', { class: 'verdict fail' }, 'REJECTED', h('ul', null, v.reasons.map(x => h('li', null, x.detail))));
+}
+
+function modal() {
+  if (!state.modal) return null;
+  const ta = h('textarea', { readonly: true, value: state.modal });
+  return h('div', { class: 'overlay', onclick: e => { if (e.target === e.currentTarget) { state.modal = null; render(); } } },
+    h('div', { class: 'modal' },
+      h('h3', null, 'Approved brief (SIMULATED)'),
+      ta,
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { onclick: () => copyText(state.modal, 'Brief copied') }, 'Copy'),
+        h('button', { class: 'go', onclick: () => download('client-scenario-brief-SIMULATED.md', state.modal, 'text/markdown') }, 'Download .md'),
+        h('button', { class: 'ghost', onclick: () => { state.modal = null; render(); } }, 'Close'))));
+}
+
+function toastEl() {
+  return state.toast ? h('div', { class: 'toast ' + state.toast.kind }, state.toast.text) : null;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  // replaceChildren(null) would render the string "null"; filter empty slots.
+  app.replaceChildren(...[header(),
+    h('div', { class: 'banner' }, 'SIMULATED DATA · SYNTHETIC PORTFOLIO · NOT FOR CLIENT USE · NO BANK OR CLIENT DATA'),
+    h('div', { class: 'grid' }, leftPanel(), middlePanel(), rightPanel()),
+    modal(),
+    toastEl()].filter(Boolean));
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { doRun(); });
+else doRun();
+
+})();
+</script>
+</body>
+</html>

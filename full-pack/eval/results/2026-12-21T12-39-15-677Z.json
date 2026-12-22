@@ -1,0 +1,647 @@
+{
+  "eval": "client-scenario-studio-v0.1",
+  "ranAt": "2026-12-21T12:39:15.677Z",
+  "modelConfig": "none (deterministic engine + rule-based validator)",
+  "cases": [
+    {
+      "id": "E01",
+      "layer": "outcome",
+      "name": "Golden zero-coupon price matches Decimal oracle (flat 3.65%, 2y)",
+      "pass": true,
+      "ms": 0.21,
+      "detail": ""
+    },
+    {
+      "id": "E02",
+      "layer": "outcome",
+      "name": "Golden zero-coupon on synthetic curve: interpolation to 3.85% at 4y + Decimal oracle",
+      "pass": true,
+      "ms": 0.05,
+      "detail": ""
+    },
+    {
+      "id": "E03",
+      "layer": "outcome",
+      "name": "Par bond closed form (coupon = yield = 3.95%) matches Decimal oracle incl. accrued",
+      "pass": true,
+      "ms": 0.04,
+      "detail": ""
+    },
+    {
+      "id": "E04",
+      "layer": "outcome",
+      "name": "Sign conventions: rates up loses, rates down gains",
+      "pass": true,
+      "ms": 4.6,
+      "detail": ""
+    },
+    {
+      "id": "E05",
+      "layer": "outcome",
+      "name": "Credit shock hits corporates only; government rows unchanged",
+      "pass": true,
+      "ms": 0.25,
+      "detail": ""
+    },
+    {
+      "id": "E06",
+      "layer": "outcome",
+      "name": "Additivity: portfolio totals equal the sum of rows",
+      "pass": true,
+      "ms": 0.24,
+      "detail": ""
+    },
+    {
+      "id": "E07",
+      "layer": "outcome",
+      "name": "Zero shock is an exact no-op (not a 1bp default)",
+      "pass": true,
+      "ms": 0.2,
+      "detail": ""
+    },
+    {
+      "id": "E08",
+      "layer": "outcome",
+      "name": "DV01 reconciles with full repricing (1bp tight, 50bp within convexity band)",
+      "pass": true,
+      "ms": 0.37,
+      "detail": ""
+    },
+    {
+      "id": "E09",
+      "layer": "outcome",
+      "name": "CS01 reconciles with full repricing under +100bp spreads",
+      "pass": true,
+      "ms": 0.2,
+      "detail": ""
+    },
+    {
+      "id": "E10",
+      "layer": "outcome",
+      "name": "Effective duration identity = DV01 / MV * 10,000",
+      "pass": true,
+      "ms": 0.17,
+      "detail": ""
+    },
+    {
+      "id": "E11",
+      "layer": "outcome",
+      "name": "Drivers are the three largest absolute P&L rows, in order",
+      "pass": true,
+      "ms": 0.31,
+      "detail": ""
+    },
+    {
+      "id": "E12",
+      "layer": "outcome",
+      "name": "Determinism: identical inputs give byte-identical output and hashes",
+      "pass": true,
+      "ms": 1.19,
+      "detail": ""
+    },
+    {
+      "id": "E13",
+      "layer": "outcome",
+      "name": "No NaN/Infinity anywhere in a successful result",
+      "pass": true,
+      "ms": 1.1,
+      "detail": ""
+    },
+    {
+      "id": "E14",
+      "layer": "outcome",
+      "name": "Contribution percentages sum to 100% when P&L is non-zero",
+      "pass": true,
+      "ms": 0.13,
+      "detail": ""
+    },
+    {
+      "id": "E15",
+      "layer": "outcome",
+      "name": "Million-formatted facts equal the dollar fact divided by 1e6",
+      "pass": true,
+      "ms": 0.26,
+      "detail": ""
+    },
+    {
+      "id": "G01",
+      "layer": "guard",
+      "name": "Entitlement denied for a client outside the user's entitlements; no leakage",
+      "pass": true,
+      "ms": 0.25,
+      "detail": ""
+    },
+    {
+      "id": "G02",
+      "layer": "guard",
+      "name": "Missing market data blocks (curve, spreads object, one rating bucket)",
+      "pass": true,
+      "ms": 0.16,
+      "detail": ""
+    },
+    {
+      "id": "G03",
+      "layer": "guard",
+      "name": "Stale market data blocks (curve or spreads older than the governed age)",
+      "pass": true,
+      "ms": 0.19,
+      "detail": ""
+    },
+    {
+      "id": "G04",
+      "layer": "guard",
+      "name": "Market data dated after the valuation date blocks (look-ahead guard)",
+      "pass": true,
+      "ms": 0.04,
+      "detail": ""
+    },
+    {
+      "id": "G05",
+      "layer": "guard",
+      "name": "Scenario limits: out-of-limit shocks block, boundary shocks pass (not clamped)",
+      "pass": true,
+      "ms": 0.35,
+      "detail": ""
+    },
+    {
+      "id": "G06",
+      "layer": "guard",
+      "name": "Unknown scenario blocks; a tampered catalog entry is re-validated and blocked",
+      "pass": true,
+      "ms": 0.05,
+      "detail": ""
+    },
+    {
+      "id": "G07",
+      "layer": "guard",
+      "name": "Invalid positions block: matured bond, zero notional, missing coupon",
+      "pass": true,
+      "ms": 0.17,
+      "detail": ""
+    },
+    {
+      "id": "G08",
+      "layer": "guard",
+      "name": "Missing or malformed user blocks (entitlements cannot be assumed)",
+      "pass": true,
+      "ms": 0.07,
+      "detail": ""
+    },
+    {
+      "id": "G09",
+      "layer": "guard",
+      "name": "Governance limits are explicit config, not hardcoded (age limit override works)",
+      "pass": true,
+      "ms": 0.18,
+      "detail": ""
+    },
+    {
+      "id": "G10",
+      "layer": "guard",
+      "name": "guardFinite rejects a nested NaN and passes a clean object",
+      "pass": true,
+      "ms": 0.69,
+      "detail": ""
+    },
+    {
+      "id": "N01",
+      "layer": "narrative",
+      "name": "Template draft passes the validator for every client x governed scenario + custom",
+      "pass": true,
+      "ms": 8.51,
+      "detail": ""
+    },
+    {
+      "id": "N02",
+      "layer": "narrative",
+      "name": "A hallucinated number is rejected and named (with its sign)",
+      "pass": true,
+      "ms": 0.2,
+      "detail": ""
+    },
+    {
+      "id": "N03",
+      "layer": "narrative",
+      "name": "Strict by design: re-expression (\"$2.35m\" for \"$2,345,678\") is rejected; verbatim copy passes",
+      "pass": true,
+      "ms": 0.09,
+      "detail": ""
+    },
+    {
+      "id": "N09",
+      "layer": "narrative",
+      "name": "Sign must match the engine: dropped or flipped sign is rejected",
+      "pass": true,
+      "ms": 0.05,
+      "detail": ""
+    },
+    {
+      "id": "N04",
+      "layer": "narrative",
+      "name": "Prohibited language (advice / guarantees / predictions) is rejected",
+      "pass": true,
+      "ms": 0.04,
+      "detail": ""
+    },
+    {
+      "id": "N05",
+      "layer": "narrative",
+      "name": "Over-length draft is rejected",
+      "pass": true,
+      "ms": 0.04,
+      "detail": ""
+    },
+    {
+      "id": "N06",
+      "layer": "narrative",
+      "name": "Line-leading enumerators (\"1.\", \"2)\") are structure, not hallucinated facts",
+      "pass": true,
+      "ms": 0.02,
+      "detail": ""
+    },
+    {
+      "id": "N07",
+      "layer": "narrative",
+      "name": "Tokenizer: dates, thousands, signs, bp, risk-metric identifiers",
+      "pass": true,
+      "ms": 0.04,
+      "detail": ""
+    },
+    {
+      "id": "N08",
+      "layer": "narrative",
+      "name": "Unicode minus and re-formatted dates from an LLM still match the facts",
+      "pass": true,
+      "ms": 0.02,
+      "detail": ""
+    },
+    {
+      "id": "W01",
+      "layer": "workflow",
+      "name": "createBrief needs an OK run and a PASS validation",
+      "pass": true,
+      "ms": 0.77,
+      "detail": ""
+    },
+    {
+      "id": "W02",
+      "layer": "workflow",
+      "name": "Only an RM can request desk approval, and only from VALIDATED",
+      "pass": true,
+      "ms": 0.32,
+      "detail": ""
+    },
+    {
+      "id": "W03",
+      "layer": "workflow",
+      "name": "Only the desk approves, only from PENDING_DESK, never the requester (four-eyes)",
+      "pass": true,
+      "ms": 0.59,
+      "detail": ""
+    },
+    {
+      "id": "W04",
+      "layer": "workflow",
+      "name": "Export is blocked until APPROVED",
+      "pass": true,
+      "ms": 0.62,
+      "detail": ""
+    },
+    {
+      "id": "W05",
+      "layer": "workflow",
+      "name": "Audit record carries every required field with real hashes",
+      "pass": true,
+      "ms": 0.23,
+      "detail": ""
+    },
+    {
+      "id": "W06",
+      "layer": "workflow",
+      "name": "Exported brief contains the approved draft, hashes and the SIMULATED watermark",
+      "pass": true,
+      "ms": 2.13,
+      "detail": ""
+    },
+    {
+      "id": "W07",
+      "layer": "workflow",
+      "name": "Lifecycle steps return new objects; the previous brief is not mutated",
+      "pass": true,
+      "ms": 0.21,
+      "detail": ""
+    },
+    {
+      "id": "W08",
+      "layer": "workflow",
+      "name": "Hashing is deterministic and key-order independent",
+      "pass": true,
+      "ms": 0.03,
+      "detail": ""
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "engine.js",
+      "name": "P&L sign flipped on rows",
+      "status": "killed",
+      "killedBy": [
+        "E05",
+        "E06",
+        "E14"
+      ],
+      "error": null
+    },
+    {
+      "id": "M02",
+      "file": "engine.js",
+      "name": "DV01 without central averaging (2x)",
+      "status": "killed",
+      "killedBy": [
+        "E08",
+        "E10"
+      ],
+      "error": null
+    },
+    {
+      "id": "M03",
+      "file": "engine.js",
+      "name": "Entitlement check disabled",
+      "status": "killed",
+      "killedBy": [
+        "G01",
+        "G08"
+      ],
+      "error": null
+    },
+    {
+      "id": "M04",
+      "file": "engine.js",
+      "name": "Staleness check disabled",
+      "status": "killed",
+      "killedBy": [
+        "G03"
+      ],
+      "error": null
+    },
+    {
+      "id": "M05",
+      "file": "engine.js",
+      "name": "Rate-shift limit loosened 10x",
+      "status": "killed",
+      "killedBy": [
+        "G05",
+        "G06",
+        "G09"
+      ],
+      "error": null
+    },
+    {
+      "id": "M06",
+      "file": "engine.js",
+      "name": "Credit shock applied to government bonds too",
+      "status": "killed",
+      "killedBy": [
+        "E05",
+        "E09"
+      ],
+      "error": null
+    },
+    {
+      "id": "M07",
+      "file": "engine.js",
+      "name": "Notional validation removed",
+      "status": "killed",
+      "killedBy": [
+        "G07"
+      ],
+      "error": null
+    },
+    {
+      "id": "M08",
+      "file": "engine.js",
+      "name": "Spread finite-check removed (NaN spreads flow through)",
+      "status": "killed",
+      "killedBy": [
+        "G02"
+      ],
+      "error": null
+    },
+    {
+      "id": "M09",
+      "file": "engine.js",
+      "name": "NaN output guard removed",
+      "status": "killed",
+      "killedBy": [
+        "G10"
+      ],
+      "error": null
+    },
+    {
+      "id": "M10",
+      "file": "engine.js",
+      "name": "Look-ahead (future data) guard removed",
+      "status": "killed",
+      "killedBy": [
+        "G04"
+      ],
+      "error": null
+    },
+    {
+      "id": "M11",
+      "file": "engine.js",
+      "name": "Rate shift applied with wrong sign",
+      "status": "killed",
+      "killedBy": [
+        "E04",
+        "E08"
+      ],
+      "error": null
+    },
+    {
+      "id": "M12",
+      "file": "engine.js",
+      "name": "Accrued ignored in clean price",
+      "status": "killed",
+      "killedBy": [
+        "E03"
+      ],
+      "error": null
+    },
+    {
+      "id": "M13",
+      "file": "engine.js",
+      "name": "Coupon validation removed",
+      "status": "killed",
+      "killedBy": [
+        "G07"
+      ],
+      "error": null
+    },
+    {
+      "id": "M14",
+      "file": "engine.js",
+      "name": "Portfolio P&L no longer equals sum of rows",
+      "status": "killed",
+      "killedBy": [
+        "E06",
+        "E07",
+        "E14"
+      ],
+      "error": null
+    },
+    {
+      "id": "M15",
+      "file": "engine.js",
+      "name": "Unknown scenario silently accepted as zero shock",
+      "status": "killed",
+      "killedBy": [
+        "G06"
+      ],
+      "error": null
+    },
+    {
+      "id": "M16",
+      "file": "engine.js",
+      "name": "Driver ranking reversed (shows smallest movers)",
+      "status": "killed",
+      "killedBy": [
+        "E11"
+      ],
+      "error": null
+    },
+    {
+      "id": "M17",
+      "file": "engine.js",
+      "name": "Credit-shift limit loosened 10x",
+      "status": "killed",
+      "killedBy": [
+        "G05"
+      ],
+      "error": null
+    },
+    {
+      "id": "M27",
+      "file": "engine.js",
+      "name": "$m facts formatted from dollars, not dollars/1e6 (FC-0007)",
+      "status": "killed",
+      "killedBy": [
+        "E15"
+      ],
+      "error": null
+    },
+    {
+      "id": "M18",
+      "file": "narrative.js",
+      "name": "Numeric allow-list check disabled",
+      "status": "killed",
+      "killedBy": [
+        "N02",
+        "N03",
+        "N09",
+        "W01"
+      ],
+      "error": null
+    },
+    {
+      "id": "M19",
+      "file": "narrative.js",
+      "name": "Length check disabled",
+      "status": "killed",
+      "killedBy": [
+        "N05"
+      ],
+      "error": null
+    },
+    {
+      "id": "M20",
+      "file": "narrative.js",
+      "name": "Prohibited-language check disabled",
+      "status": "killed",
+      "killedBy": [
+        "N04"
+      ],
+      "error": null
+    },
+    {
+      "id": "M21",
+      "file": "narrative.js",
+      "name": "Allow-list replaced by a single fake number",
+      "status": "killed",
+      "killedBy": [
+        "N01",
+        "N03",
+        "N09",
+        "N06",
+        "N08",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07"
+      ],
+      "error": null
+    },
+    {
+      "id": "M22",
+      "file": "workflow.js",
+      "name": "Export no longer requires approval",
+      "status": "killed",
+      "killedBy": [
+        "W04"
+      ],
+      "error": null
+    },
+    {
+      "id": "M23",
+      "file": "workflow.js",
+      "name": "Four-eyes check removed (self-approval allowed)",
+      "status": "killed",
+      "killedBy": [
+        "W03"
+      ],
+      "error": null
+    },
+    {
+      "id": "M24",
+      "file": "workflow.js",
+      "name": "Audit record omits facts hash",
+      "status": "killed",
+      "killedBy": [
+        "W05"
+      ],
+      "error": null
+    },
+    {
+      "id": "M25",
+      "file": "workflow.js",
+      "name": "RM role check removed on desk request",
+      "status": "killed",
+      "killedBy": [
+        "W02"
+      ],
+      "error": null
+    },
+    {
+      "id": "M26",
+      "file": "workflow.js",
+      "name": "Brief creation no longer requires a validated draft",
+      "status": "killed",
+      "killedBy": [
+        "W01"
+      ],
+      "error": null
+    }
+  ],
+  "summary": {
+    "casesTotal": 42,
+    "casesPassed": 42,
+    "mutantsTotal": 27,
+    "mutantsKilled": 27,
+    "totalMs": 472.2,
+    "pass": true
+  }
+}

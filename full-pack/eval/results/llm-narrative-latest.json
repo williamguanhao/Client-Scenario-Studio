@@ -1,0 +1,73 @@
+{
+  "ranAt": "2026-12-20T12:20:26.441Z",
+  "file": "eval/llm-samples.jsonl",
+  "realModel": {
+    "samples": 0,
+    "pass": 0,
+    "passRate": null,
+    "reasonHistogram": {},
+    "avgWords": null
+  },
+  "fixtures": {
+    "samples": 4,
+    "pass": 1,
+    "passRate": 0.25,
+    "reasonHistogram": {
+      "UNAPPROVED_NUMBER": 2,
+      "PROHIBITED_LANGUAGE": 1
+    },
+    "avgWords": 100.8
+  },
+  "rows": [
+    {
+      "n": 1,
+      "source": "hand-written-example",
+      "model": "fixture-clean",
+      "client": "northwind",
+      "scenario": "risk_off",
+      "status": "PASS",
+      "reasons": [],
+      "words": 99,
+      "numbers": 21
+    },
+    {
+      "n": 2,
+      "source": "hand-written-example",
+      "model": "fixture-hallucinated-number",
+      "client": "northwind",
+      "scenario": "risk_off",
+      "status": "REJECTED",
+      "reasons": [
+        "UNAPPROVED_NUMBER(-7777777)"
+      ],
+      "words": 99,
+      "numbers": 21
+    },
+    {
+      "n": 3,
+      "source": "hand-written-example",
+      "model": "fixture-reexpression",
+      "client": "northwind",
+      "scenario": "risk_off",
+      "status": "REJECTED",
+      "reasons": [
+        "UNAPPROVED_NUMBER(-6.08)"
+      ],
+      "words": 99,
+      "numbers": 21
+    },
+    {
+      "n": 4,
+      "source": "hand-written-example",
+      "model": "fixture-prohibited-language",
+      "client": "northwind",
+      "scenario": "risk_off",
+      "status": "REJECTED",
+      "reasons": [
+        "PROHIBITED_LANGUAGE(guarantee; guaranteed)"
+      ],
+      "words": 106,
+      "numbers": 21
+    }
+  ]
+}
