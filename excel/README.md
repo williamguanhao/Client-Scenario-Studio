@@ -17,6 +17,8 @@ market data, a real client, or a real bank.
 | `control_guards.py` | Reference policy for the synthetic control checks (freshness / completeness / limits) — the workbook applies the same rules with formulas |
 | `test_control_guards.py` | Control regression tests: policy + workbook gates + fail-closed behaviour (`python3 -m unittest test_control_guards -v`; openpyxl needed for the test only) |
 
+A click-by-click walkthrough with exact cell references: [USAGE.md](USAGE.md).
+
 ## How to use
 
 1. **Check controls first** — open the `Controls` sheet. The overall status must be `PASS`. It checks market-data freshness, required inputs, and scenario limits; a blocked check blanks computed results and replaces the prompt with a BLOCKED notice. The controls are synthetic fail-closed checks, not production authorization. These are synthetic demo controls, not production authorization.
