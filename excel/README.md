@@ -14,19 +14,15 @@ market data, a real client, or a real bank.
 |---|---|
 | `client-scenario-engine.xlsx` | The whole workflow (README, MarketData, Positions, Cashflows, Results, Facts, Narrative, Review sheets) |
 | `narrative_eval.py` | Scores the drafts collected on the Narrative tab — pure Python stdlib |
+| `control_guards.py` | Reference policy for the synthetic control checks (freshness / completeness / limits) — the workbook applies the same rules with formulas |
+| `test_control_guards.py` | Control regression tests: policy + workbook gates + fail-closed behaviour (`python3 -m unittest test_control_guards -v`; openpyxl needed for the test only) |
 
 ## How to use
 
-1. **Run a scenario** — open the workbook, `Positions` sheet, set the three yellow cells
-   (rate bp @ 2y, rate bp @ 30y, credit bp; the governed presets are listed right below).
-   Every sheet recalculates. The `Review` tab must stay PASS — it pins the numbers to the
-   tested reference engine.
-2. **Get the prompt** — `Facts` sheet, copy the yellow `PROMPT` cell. It is generated from the
-   engine's published facts and already contains the rules: copy numbers verbatim, no advice
-   or guarantee language, about 120 words.
-3. **Collect drafts** — paste the prompt into your approved Copilot (or any LLM), then paste
-   each returned draft **unedited** into the `Narrative` tab (column G) together with the three
-   bp values it was generated under (columns D–F, one row per draft).
+1. **Check controls first** — open the `Controls` sheet. The overall status must be `PASS`. It checks market-data freshness, required inputs, and scenario limits; a blocked check blanks computed results and replaces the prompt with a BLOCKED notice. The controls are synthetic fail-closed checks, not production authorization. These are synthetic demo controls, not production authorization.
+2. **Run a scenario** — open the workbook, `Positions` sheet, set the three yellow cells (rate bp @ 2y, rate bp @ 30y, credit bp; the governed presets are listed right below). Rate shifts are limited to ±200 bp and credit shift to ±300 bp. Every sheet recalculates. The `Review` tab must stay PASS — it pins the numbers to the tested reference engine.
+3. **Get the prompt** — `Facts` sheet, copy the yellow `PROMPT` cell. It is generated from the engine's published facts and already contains the rules: copy numbers verbatim, no advice or guarantee language, about 120 words.
+4. **Collect drafts** — paste the prompt into your approved Copilot (or any LLM), then paste each returned draft **unedited** into the `Narrative` tab (column G) together with the three bp values it was generated under (columns D–F, one row per draft).
 
 Give the model the facts, never the whole workbook.
 
@@ -51,6 +47,17 @@ stays mandatory.
 
 ## What is deliberately not in this folder
 
-The governance layer (entitlement checks, scenario-limit enforcement, four-eyes approval,
-audit hashes) and the 42-case eval suite with mutation checks live in [`../full-pack/`](../full-pack/),
-of which this workbook is the Excel mirror.
+The full governance layer (entitlement enforcement, four-eyes approval, audit hashes) and the
+42-case eval suite with mutation checks live in [`../full-pack/`](../full-pack/). The Excel
+controls are synthetic fail-closed checks for freshness, completeness, and scenario limits,
+not production authorization; the workbook is an Excel mirror of the scenario engine.
+
+## Control regression tests
+
+```bash
+python3 -m unittest test_control_guards -v
+```
+
+This checks the workbook's control formulas/gates and the corresponding freshness,
+completeness, and scenario-limit policy. `openpyxl` is needed for this test only; the
+workbook workflow and narrative eval do not require it.

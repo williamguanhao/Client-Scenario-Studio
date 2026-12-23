@@ -6,7 +6,7 @@ Two editions in this repo — pick by purpose:
 
 | Folder | What it is | Use it for |
 |---|---|---|
-| [`excel/`](excel/) | The whole workflow in one Excel workbook + a stdlib-only eval script | **Start here.** Run scenarios, get the Copilot prompt, collect drafts, score the pass rate. No installs. |
+| [`excel/`](excel/) | The whole workflow in one Excel workbook + a stdlib-only eval script, with synthetic fail-closed controls (freshness / completeness / scenario limits) and a control regression suite | **Start here.** Run scenarios, get the Copilot prompt, collect drafts, score the pass rate. No installs. |
 | [`full-pack/`](full-pack/) | The complete system: deterministic JS engine, **42-case eval suite with 27 mutation checks**, single-file offline browser demo, governance + porting docs | Read how the system is built and proven; run the eval; demo fail-closed paths in a browser |
 
 All data is SYNTHETIC — fictional issuers, an invented curve and spreads. No bank, client, internal system or real market data appears anywhere in this repo.
