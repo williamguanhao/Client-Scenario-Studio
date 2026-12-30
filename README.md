@@ -22,6 +22,7 @@ All data is SYNTHETIC — fictional issuers, an invented curve and spreads. No b
 
 - [`docs/workflow-discovery-notes-template.md`](docs/workflow-discovery-notes-template.md) — a reduced notes template for real workflow-discovery sessions: trigger, end-to-end workflow, handoffs, controls, and what a good pre-meeting artifact looks like.
 - [`docs/workflow-discovery-notes-print.html`](docs/workflow-discovery-notes-print.html) — A4-landscape handwriting version with enlarged rows for live discovery.
+- [`docs/workflow-discovery-notes-print.pdf`](docs/workflow-discovery-notes-print.pdf) — ready-to-print A4-landscape PDF of the handwriting template.
 
 ## Related
 
