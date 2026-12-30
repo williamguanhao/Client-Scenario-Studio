@@ -18,6 +18,10 @@ All data is SYNTHETIC — fictional issuers, an invented curve and spreads. No b
 - User feedback: NOT COLLECTED (kit in `full-pack/user-testing/`).
 - Browser smoke passed on the 2026-12-20 build; later rebuilds not re-run (UI unchanged).
 
+## Discovery
+
+- [`docs/workflow-discovery-notes-template.md`](docs/workflow-discovery-notes-template.md) — a reduced notes template for real workflow-discovery sessions: trigger, end-to-end workflow, handoffs, controls, and what a good pre-meeting artifact looks like.
+
 ## Related
 
 - [AI_longterm — sanitized public mirror](https://github.com/williamguanhao/ai-long-term) (the learning system this case came from)
