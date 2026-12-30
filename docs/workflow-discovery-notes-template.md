@@ -73,6 +73,8 @@
 
 ### Step-by-step workflow
 
+Use one row per step. Add rows as needed.
+
 | # | Step | Who | System / source | Input | Output | Active time | Wait time | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | |
@@ -80,8 +82,20 @@
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |
 | 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+| 8 | | | | | | | | |
+| 9 | | | | | | | | |
+| 10 | | | | | | | | |
+| 11 | | | | | | | | |
+| 12 | | | | | | | | |
+| 13 | | | | | | | | |
+| 14 | | | | | | | | |
+| 15 | | | | | | | | |
 
 ### Number / talking point sources
+
+Add one row per number, claim or talking point.
 
 | Item | Source | System / person | Freshness | Why trusted | Manual checks |
 |---|---|---|---|---|---|
@@ -91,6 +105,16 @@
 | Prior meeting notes | | | | | |
 | Risk / scenario numbers | | | | | |
 | Client-specific constraints | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
 
 **Listen for**
 
@@ -113,12 +137,22 @@
 
 ### Handoff table
 
+Use one row per handoff. Add rows as needed.
+
 | # | From → To | What is sent | Channel | Trigger | Expected wait | Actual wait | Rework / delay? | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | |
 | 2 | | | | | | | | |
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+| 8 | | | | | | | | |
+| 9 | | | | | | | | |
+| 10 | | | | | | | | |
+| 11 | | | | | | | | |
+| 12 | | | | | | | | |
 
 ### Top frictions
 
@@ -161,11 +195,18 @@
 
 ### Must-never-happen
 
+Use one row per must-never-happen. Add rows as needed.
+
 | # | Error | Why serious | Current safeguard | Example, sanitized |
 |---|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
 | 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
 
 **Listen for**
 
