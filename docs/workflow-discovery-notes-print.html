@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales discovery notes — A4 landscape handwriting template</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 10mm 10mm 12mm;
+  }
+
+  :root {
+    --ink: #111;
+    --line: #444;
+    --muted: #555;
+    --row-h: 18mm;
+    --row-h-lg: 24mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.25;
+  }
+
+  body {
+    max-width: 277mm; /* A4 landscape minus margins */
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    border-bottom: 1.2pt solid var(--ink);
+    padding-bottom: 3mm;
+    margin-bottom: 5mm;
+  }
+
+  h1 {
+    font-size: 15pt;
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 10.5pt;
+    margin: 6mm 0 2mm;
+    padding-bottom: 1mm;
+    border-bottom: 0.8pt solid var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  h3 {
+    font-size: 9.5pt;
+    margin: 4mm 0 2mm;
+  }
+
+  p, li { margin: 0; }
+
+  .prompt {
+    font-size: 8.7pt;
+    color: var(--muted);
+    margin-bottom: 2mm;
+  }
+
+  .hint {
+    font-size: 8pt;
+    color: var(--muted);
+  }
+
+  .meta {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 4mm;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 4mm;
+  }
+
+  th, td {
+    border: 0.7pt solid var(--line);
+    padding: 2.5mm 2.2mm;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  th {
+    background: #ededed;
+    font-size: 8pt;
+    font-weight: 650;
+    text-align: left;
+  }
+
+  td.write { height: var(--row-h); }
+  td.write-lg { height: var(--row-h-lg); }
+  td.short { height: 12mm; }
+
+  tr { page-break-inside: avoid; }
+
+  .section { page-break-inside: avoid; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .box {
+    border: 0.7pt solid var(--line);
+    padding: 3mm;
+    min-height: 38mm;
+  }
+
+  .lines div {
+    height: 8mm;
+    border-bottom: 0.5pt solid #999;
+  }
+
+  .checkbox {
+    display: inline-block;
+    width: 3.5mm;
+    height: 3.5mm;
+    border: 0.7pt solid var(--ink);
+    margin-right: 2mm;
+    vertical-align: -0.4mm;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4mm;
+    margin-bottom: 4mm;
+  }
+
+  button {
+    border: 0.8pt solid #111;
+    background: #f6f6f6;
+    padding: 2mm 4mm;
+    font-size: 9pt;
+    cursor: pointer;
+  }
+
+  footer {
+    margin-top: 6mm;
+    padding-top: 2mm;
+    border-top: 0.6pt solid #999;
+    font-size: 7.5pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 5mm;
+  }
+
+  @media print {
+    .no-print { display: none; }
+    body { max-width: none; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <span class="hint">Print with A4 · Landscape · Margins: Default · Background graphics: On</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<header>
+  <div>
+    <h1>Sales / RM discovery notes</h1>
+    <div class="hint">Client-meeting prep · real workflow · not a demo pitch · keep sanitized</div>
+  </div>
+  <div style="min-width:58mm;">
+    <div style="border-bottom:0.5pt solid #777; height:7mm;"></div>
+    <div class="hint">Date / time</div>
+  </div>
+</header>
+
+<section class="section">
+  <table class="meta">
+    <colgroup>
+      <col style="width:14%">
+      <col style="width:20%">
+      <col style="width:14%">
+      <col style="width:20%">
+      <col style="width:14%">
+      <col style="width:18%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Participant role</th>
+        <th>Desk / segment</th>
+        <th>Duration</th>
+        <th>Relationship to workflow</th>
+        <th>Consent</th>
+        <th>Facilitator</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short">verbal only / no recording / no client data</td>
+        <td class="short"></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>A · Trigger &amp; volume</h2>
+  <p class="prompt">What usually triggers a client meeting prep? How many client meetings do you prepare for in a typical week or month?</p>
+  <table>
+    <colgroup>
+      <col style="width:22%">
+      <col style="width:20%">
+      <col style="width:18%">
+      <col style="width:20%">
+      <col style="width:20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Trigger type(s)</th>
+        <th>Who initiates</th>
+        <th>Typical notice</th>
+        <th>Meetings / week / month</th>
+        <th>Peak periods</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="write"></td>
+        <td class="write"></td>
+        <td class="write"></td>
+        <td class="write"></td>
+        <td class="write"></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>B · Real workflow walkthrough</h2>
+  <p class="prompt">Walk me through the last client meeting you prepared for, starting from what triggered it. Where did each number or talking point come from? Which system do you trust?</p>
+
+  <h3>Last real meeting</h3>
+  <table>
+    <colgroup>
+      <col style="width:18%">
+      <col style="width:18%">
+      <col style="width:18%">
+      <col style="width:22%">
+      <col style="width:24%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Meeting type</th>
+        <th>Client type, anonymized</th>
+        <th>Deliverable</th>
+        <th>Deadline</th>
+        <th>Final owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short"></td>
+        <td class="short"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Step-by-step workflow</h3>
+  <table>
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:23%">
+      <col style="width:11%">
+      <col style="width:18%">
+      <col style="width:17%">
+      <col style="width:12%">
+      <col style="width:14%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Step</th>
+        <th>Who</th>
+        <th>System / source</th>
+        <th>Input → output</th>
+        <th>Time (active / wait)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>2</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>3</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>4</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>5</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Number / talking-point sources</h3>
+  <table>
+    <colgroup>
+      <col style="width:20%">
+      <col style="width:18%">
+      <col style="width:16%">
+      <col style="width:16%">
+      <col style="width:15%">
+      <col style="width:15%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Source / system / person</th>
+        <th>Freshness</th>
+        <th>Why trusted</th>
+        <th>Manual checks</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Positions</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>Market data</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>Research / market view</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>Prior meeting notes</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>Risk / scenario numbers</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>Client-specific constraints</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>C · Handoffs / waits / frictions</h2>
+  <p class="prompt">What are the usual handoffs? What is sent, how is it sent? Which handoff causes delay or rework? Which step do you chase?</p>
+  <table>
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:17%">
+      <col style="width:19%">
+      <col style="width:11%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>From → To</th>
+        <th>What is sent</th>
+        <th>Channel</th>
+        <th>Trigger</th>
+        <th>Wait</th>
+        <th>Rework / delay</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>2</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>3</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>4</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Top frictions</h3>
+  <table>
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:28%">
+      <col style="width:28%">
+      <col style="width:22%">
+      <col style="width:17%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Friction</th>
+        <th>Example</th>
+        <th>Impact</th>
+        <th>Frequency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>2</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+      <tr><td>3</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>D · Data / controls / need-to-know</h2>
+  <p class="prompt">How do you know you’re allowed to see this client’s data? What is a must-never-happen error here?</p>
+  <table>
+    <colgroup>
+      <col style="width:24%">
+      <col style="width:76%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Control</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>Entitlement check</th><td class="write"></td></tr>
+      <tr><th>Approval required before client use</th><td class="write"></td></tr>
+      <tr><th>Who approves</th><td class="write"></td></tr>
+      <tr><th>Data copy / export allowed?</th><td class="write"></td></tr>
+      <tr><th>Audit / retention</th><td class="write"></td></tr>
+      <tr><th>Disclaimer / language constraints</th><td class="write"></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Must-never-happen</h3>
+  <table>
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:23%">
+      <col style="width:26%">
+      <col style="width:24%">
+      <col style="width:22%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Error</th>
+        <th>Why serious</th>
+        <th>Current safeguard</th>
+        <th>Example, sanitized</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>2</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+      <tr><td>3</td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td><td class="write-lg"></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>E · Value definition</h2>
+  <p class="prompt">What does a good pre-meeting brief look like? What is the cost of a wrong number or wrong statement in front of a client?</p>
+
+  <h3>Good brief</h3>
+  <table>
+    <colgroup>
+      <col style="width:24%">
+      <col style="width:76%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>Must contain</th><td class="write"></td></tr>
+      <tr><th>Should NOT contain</th><td class="write"></td></tr>
+      <tr><th>Ideal format / length</th><td class="write"></td></tr>
+      <tr><th>Current prep time</th><td class="write"></td></tr>
+      <tr><th>Who reads it</th><td class="write"></td></tr>
+      <tr><th>What makes them trust it</th><td class="write"></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cost of error</h3>
+  <table>
+    <colgroup>
+      <col style="width:24%">
+      <col style="width:56%">
+      <col style="width:20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Type of error</th>
+        <th>Consequence</th>
+        <th>Severity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>Wrong number</th><td class="write"></td><td class="write"></td></tr>
+      <tr><th>Wrong client attribution</th><td class="write"></td><td class="write"></td></tr>
+      <tr><th>Stale data</th><td class="write"></td><td class="write"></td></tr>
+      <tr><th>Unapproved statement / advice</th><td class="write"></td><td class="write"></td></tr>
+      <tr><th>Missing context</th><td class="write"></td><td class="write"></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Post-call synthesis — within 10 minutes</h2>
+
+  <div class="two-col">
+    <div class="box">
+      <h3>Top 3 findings</h3>
+      <div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="box">
+      <h3>Open questions / follow-up</h3>
+      <div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+  </div>
+
+  <h3>As-is sketch</h3>
+  <div class="box" style="min-height:48mm;">
+    <div class="lines">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+
+  <h3>Next steps</h3>
+  <p>
+    <span class="checkbox"></span>Thank-you message
+    <span class="checkbox"></span>Request sanitized template/artifact
+    <span class="checkbox"></span>Follow-up shadow
+    <span class="checkbox"></span>Update as-is map / baseline
+    <span class="checkbox"></span>No client data stored
+  </p>
+</section>
+
+<footer>
+  <span>Keep sanitized: no client names, trade details, internal system names, or unpublished figures.</span>
+  <span>n = 1 discovery conversation · observed / estimate must be labelled</span>
+</footer>
+
+</body>
+</html>
